@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Presenter view</title><style>
+*{box-sizing:border-box;margin:0}body{background:#0b0c14;color:#e8eaff;font:18px system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:10px}
+#top{display:flex;gap:24px;align-items:baseline;font:20px monospace;flex-wrap:wrap}#top b{color:#8fa0ff}#top .r{margin-left:auto}
+#main{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;min-height:0}.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.box{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid #334}.box iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+.lbl{font:14px monospace;color:#8fa0ff;text-transform:uppercase}#bar{height:6px;background:#223}#bar i{display:block;height:100%;width:0;background:#8fa0ff}
+#notes{flex:1;overflow:auto;font-size:34px;line-height:1.35;background:#12142a;padding:18px;white-space:pre-wrap}
+#btns{display:flex;gap:10px}button{font:20px system-ui;padding:12px 26px;background:#23264a;color:#fff;border:1px solid #445;cursor:pointer}</style></head><body>
+<div id="top"><span>Click <b id="c">–</b></span><span>Page <b id="p">–</b></span><span id="t"></span><span id="n"></span><span class="r">Time <b id="clk"></b> &nbsp; Timer <b id="tm">0:00</b></span></div>
+<div id="main"><div class="col"><div class="lbl">Now</div><div class="box" id="b1"><iframe id="f1" src="index.html?mode=mirror"></iframe></div><div id="bar"><i></i></div>
+<div class="lbl">Next click: <span id="nn"></span></div><div class="box" id="b2" style="width:45%"><iframe id="f2" src="index.html?mode=preview"></iframe></div></div>
+<div class="col"><div class="lbl">Speaker notes</div><div id="notes"></div></div></div>
+<div id="btns"><button data-a="back">◀ Back</button><button data-a="next">Next ▶</button><button data-a="black">Black</button><button id="rt">Reset timer</button></div>
+<script>
+var S=null,t0=0,f1=document.getElementById('f1'),f2=document.getElementById('f2');
+function q(i){return document.getElementById(i)}
+function sendCmd(a){try{window.opener.postMessage({t:'cmd',a:a},'*')}catch(e){}}
+function hello(){try{window.opener.postMessage({t:'hello'},'*')}catch(e){}}
+function fit(){[['b1','f1'],['b2','f2']].forEach(function(p){var b=q(p[0]);q(p[1]).style.transform='scale('+b.clientWidth/1920+')'})}
+function fwd(){if(!S)return;f1.contentWindow.postMessage({t:'go',i:S.i,anim:true},'*');f2.contentWindow.postMessage({t:'go',i:Math.min(S.i+1,S.beats.length-1)},'*')}
+addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='state')return;S=d;var b=d.beats[d.i],nx=d.beats[d.i+1];
+ if(d.i>0&&!t0)t0=Date.now();q('c').textContent=d.i+' / '+(d.beats.length-1);q('p').textContent=b.scene+1;q('t').textContent=b.scene<0?'Start':d.scenes[b.scene];
+ q('n').textContent=b.name;q('nn').textContent=nx?nx.name:'(end)';q('notes').textContent=b.notes||'(no notes)';q('bar').firstChild.style.width=d.i/(d.beats.length-1)*100+'%';fwd()});
+f1.onload=f2.onload=function(){setTimeout(fwd,300)};
+document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){sendCmd(b.dataset.a)}});q('rt').onclick=function(){t0=S&&S.i>0?Date.now():0};
+var K={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',n:'next',N:'next',Enter:'next',ArrowLeft:'back',ArrowUp:'back',PageUp:'back',Backspace:'back',b:'black','.':'black',B:'black',w:'white',W:'white',',':'white'};
+addEventListener('keydown',function(e){if(e.ctrlKey||e.altKey||e.metaKey)return;if(K[e.key]){e.preventDefault();sendCmd(K[e.key])}});
+addEventListener('resize',fit);fit();hello();setInterval(hello,3000);
+setInterval(function(){var d=new Date(),s=t0?Math.floor((Date.now()-t0)/1000):0;q('clk').textContent=d.toLocaleTimeString();q('tm').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},500);
+</script></body></html>

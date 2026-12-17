@@ -1,0 +1,1 @@
+Briefing: offline web presentation (file://, classic scripts, GSAP core in vendor/). One paused master timeline; only .to()/.set(); code-drawn things use Deck.watch. Cloud shape number Cloud.S.s is tweened. Add slides only when asked; no filler slides. Keep text minimal, notes in B.beat(). Never invent facts; cite in docs/sources.md.

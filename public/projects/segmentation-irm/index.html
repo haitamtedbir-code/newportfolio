@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Segmentation IRM T1 : LCR, SG, SB</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="stage"><div id="bg"></div><div id="scan" aria-hidden="true"></div><canvas id="gl" width="1280" height="720"></canvas>
+<div id="scenes">
+
+<section id="s1" class="sc"><div class="kick">Projet 5 · Traitement d’images médicales · MeVisLab 5.0</div>
+<h1>Segmenter le <em>cerveau</em> sur une IRM T1</h1>
+<p class="big">LCR, substance grise, substance blanche : seuillage multi-niveaux et k-moyennes</p>
+<div class="who"><span class="tag">Haitam Tedbir</span><span class="tag">Malak</span></div></section>
+
+<section id="s2" class="sc p"><div class="kick">Données et objectif</div>
+<h2>Trois tissus, <em>une</em> image</h2>
+<div class="cards">
+ <div class="card a" data-s="0"><div class="n">256 × 256 × 130</div><div class="l">MRHead.nrrd, IRM T1</div></div>
+ <div class="card a" data-s="0"><div class="n">1 × 1 × 1,3 mm</div><div class="l">taille d’un voxel</div></div>
+ <div class="card a" data-s="0"><div class="n">3 classes</div><div class="l">à séparer sur le cerveau masqué</div></div>
+</div>
+<div class="legend a" data-s="1"><span class="dot b"></span>LCR (liquide céphalo-rachidien)<span class="dot g"></span>SG (substance grise)<span class="dot y"></span>SB (substance blanche)</div>
+<p class="big a" data-s="1" style="font-size:44px">Masque, histogramme, Otsu multiple, k-moyennes, carte colorée, volumes, Dice contre une segmentation manuelle.</p></section>
+
+<section id="s3" class="sc p"><div class="kick">Méthode · réseau MeVisLab</div>
+<h2>Un réseau, <em>quatre</em> étapes</h2>
+<div class="row">
+ <figure class="fig a" data-s="0"><img src="assets/img/reseau.png" alt=""><figcaption>ss.mlab : réseau final</figcaption></figure>
+ <ol class="steps">
+  <li class="a" data-s="1"><b>1</b><span>Masque du cerveau<small>seuil 40 à 120, morphologie, masque appliqué à l’IRM</small></span></li>
+  <li class="a" data-s="2"><b>2</b><span>Histogramme<small>lecture des pics de l’IRM masquée</small></span></li>
+  <li class="a" data-s="3"><b>3</b><span>Classification<small>seuils d’histogramme, Otsu multiple, k-moyennes</small></span></li>
+  <li class="a" data-s="4"><b>4</b><span>Évaluation<small>volumes, proportions, Dice</small></span></li>
+ </ol>
+</div></section>
+
+<section id="s3b" class="sc p"><div class="kick">Méthode · réseau MeVisLab en action</div>
+<h2>Le réseau, <em>module par module</em></h2>
+<svg class="net" viewBox="0 0 1800 770" xmlns="http://www.w3.org/2000/svg">
+<path class="ed st0 cm" d="M250,40.0 L310,40.0" pathLength="1"/>
+<path class="ed st0 cm" d="M560,40.0 L620,40.0" pathLength="1"/>
+<path class="ed st0 cm" d="M870,40.0 L930,40.0" pathLength="1"/>
+<path class="ed st0 cm" d="M1180,40.0 L1240,40.0" pathLength="1"/>
+<path class="ed st0 cm" d="M1490,40.0 L1550,40.0" pathLength="1"/>
+<path class="ed st1 cm" d="M1675.0,80 C1675.0,155.0 1675.0,155.0 1675.0,230" pathLength="1"/>
+<path class="ed st1 ch" d="M1615.0,80 C1615.0,155.0 745.0,155.0 745.0,230" pathLength="1"/>
+<path class="ed st1 co" d="M1585.0,80 C1585.0,155.0 1055.0,155.0 1055.0,230" pathLength="1"/>
+<path class="ed st2 cs" d="M1675.0,310 C1675.0,385.0 125.0,385.0 125.0,460" pathLength="1"/>
+<path class="ed st2 cs" d="M1675.0,310 C1675.0,385.0 435.0,385.0 435.0,460" pathLength="1"/>
+<path class="ed st2 cs" d="M1675.0,310 C1675.0,385.0 745.0,385.0 745.0,460" pathLength="1"/>
+<path class="ed st2 ck" d="M1675.0,310 C1675.0,385.0 1365.0,385.0 1365.0,460" pathLength="1"/>
+<path class="ed st2 cd" d="M1675.0,310 C1675.0,385.0 1675.0,385.0 1675.0,460" pathLength="1"/>
+<path class="ed st2 co" d="M1055.0,310 C1055.0,385.0 1055.0,385.0 1055.0,460" pathLength="1"/>
+<path class="ed st3 cs" d="M125.0,540 C125.0,610.0 435.0,610.0 435.0,680" pathLength="1"/>
+<path class="ed st3 cs" d="M435.0,540 C435.0,610.0 435.0,610.0 435.0,680" pathLength="1"/>
+<path class="ed st3 cs" d="M745.0,540 C745.0,610.0 435.0,610.0 435.0,680" pathLength="1"/>
+<path class="ed st3 ck" d="M1365.0,540 C1365.0,610.0 1365.0,610.0 1365.0,680" pathLength="1"/>
+<path class="ed st3 cd" d="M1675.0,540 C1675.0,610.0 1675.0,610.0 1675.0,680" pathLength="1"/>
+<circle class="pk st0 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M250,40.0 L310,40.0"/></circle>
+<circle class="pk st0 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M560,40.0 L620,40.0"/></circle>
+<circle class="pk st0 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M870,40.0 L930,40.0"/></circle>
+<circle class="pk st0 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1180,40.0 L1240,40.0"/></circle>
+<circle class="pk st0 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1490,40.0 L1550,40.0"/></circle>
+<circle class="pk st1 cm" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,80 C1675.0,155.0 1675.0,155.0 1675.0,230"/></circle>
+<circle class="pk st1 ch" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1615.0,80 C1615.0,155.0 745.0,155.0 745.0,230"/></circle>
+<circle class="pk st1 co" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1585.0,80 C1585.0,155.0 1055.0,155.0 1055.0,230"/></circle>
+<circle class="pk st2 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,310 C1675.0,385.0 125.0,385.0 125.0,460"/></circle>
+<circle class="pk st2 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,310 C1675.0,385.0 435.0,385.0 435.0,460"/></circle>
+<circle class="pk st2 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,310 C1675.0,385.0 745.0,385.0 745.0,460"/></circle>
+<circle class="pk st2 ck" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,310 C1675.0,385.0 1365.0,385.0 1365.0,460"/></circle>
+<circle class="pk st2 cd" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,310 C1675.0,385.0 1675.0,385.0 1675.0,460"/></circle>
+<circle class="pk st2 co" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1055.0,310 C1055.0,385.0 1055.0,385.0 1055.0,460"/></circle>
+<circle class="pk st3 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M125.0,540 C125.0,610.0 435.0,610.0 435.0,680"/></circle>
+<circle class="pk st3 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M435.0,540 C435.0,610.0 435.0,610.0 435.0,680"/></circle>
+<circle class="pk st3 cs" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M745.0,540 C745.0,610.0 435.0,610.0 435.0,680"/></circle>
+<circle class="pk st3 ck" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1365.0,540 C1365.0,610.0 1365.0,610.0 1365.0,680"/></circle>
+<circle class="pk st3 cd" r="7"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1675.0,540 C1675.0,610.0 1675.0,610.0 1675.0,680"/></circle>
+<g class="nd st0 cm" id="nd_rd" transform="translate(0,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">itkImageFileReader</text><text class="u" x="125.0" y="62">IRM MRHead</text></g>
+<g class="nd st0 cm" id="nd_it" transform="translate(310,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">IntervalThreshold</text><text class="u" x="125.0" y="62">seuil 40 à 120</text></g>
+<g class="nd st0 cm" id="nd_er" transform="translate(620,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">Morphology</text><text class="u" x="125.0" y="62">érosion 9</text></g>
+<g class="nd st0 cm" id="nd_di" transform="translate(930,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">Morphology1</text><text class="u" x="125.0" y="62">dilatation 9</text></g>
+<g class="nd st0 cm" id="nd_fe" transform="translate(1240,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">Morph_A / Morph_B</text><text class="u" x="125.0" y="62">fermeture 11</text></g>
+<g class="nd st0 cm" id="nd_mk" transform="translate(1550,0)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">Mask</text><text class="u" x="125.0" y="62">IRM masquée</text></g>
+<g class="nd st1 ch" id="nd_hi" transform="translate(620,230)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">Histogram</text><text class="u" x="125.0" y="62">pics de l’IRM masquée</text></g>
+<g class="nd st1 co" id="nd_ot" transform="translate(930,230)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">itkOtsuMultiple…</text><text class="u" x="125.0" y="62">3 seuils, 128 bins</text></g>
+<g class="nd st1 cm" id="nd_su" transform="translate(1550,230)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">SubImage</text><text class="u" x="125.0" y="62">Y 0 à 176, 130 coupes</text></g>
+<g class="nd st2 cs" id="nd_a1" transform="translate(0,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">IT_LCR</text><text class="u" x="125.0" y="62">1 à 40</text></g>
+<g class="nd st2 cs" id="nd_a2" transform="translate(310,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">IT_SG</text><text class="u" x="125.0" y="62">41 à 83</text></g>
+<g class="nd st2 cs" id="nd_a3" transform="translate(620,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">IT_SB</text><text class="u" x="125.0" y="62">84 à 130</text></g>
+<g class="nd st2 co" id="nd_s1" transform="translate(930,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">SubImage1</text><text class="u" x="125.0" y="62">classes 26–61 · 62–81 · 82+</text></g>
+<g class="nd st2 ck" id="nd_km" transform="translate(1240,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">PythonImage</text><text class="u" x="125.0" y="62">k-moyennes, k = 3</text></g>
+<g class="nd st2 cd" id="nd_dv" transform="translate(1550,460)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">DrawVoxels3D</text><text class="u" x="125.0" y="62">tracé manuel 40 × 40</text></g>
+<g class="nd st3 cs" id="nd_cv" transform="translate(310,680)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">CalculateVolume</text><text class="u" x="125.0" y="62">SB 544,68 mL</text></g>
+<g class="nd st3 ck" id="nd_v1" transform="translate(1240,680)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">View2D1</text><text class="u" x="125.0" y="62">carte k-moyennes</text></g>
+<g class="nd st3 cd" id="nd_v2" transform="translate(1550,680)"><rect width="250" height="80" rx="16"/><text class="t" x="125.0" y="34">View2D2</text><text class="u" x="125.0" y="62">Dice vs tracé manuel</text></g>
+</svg></section>
+
+<section id="s4" class="sc p"><div class="kick">Étape 1 · masque du cerveau</div>
+<h2>Isoler le cerveau, <em>coupe 65</em></h2>
+<div class="row tri">
+ <figure class="fig a" data-s="0"><img src="assets/img/masque1.png" alt=""><figcaption>Premier masque</figcaption></figure>
+ <figure class="fig a" data-s="1"><img src="assets/img/masque2.png" alt=""><figcaption>Masque retenu</figcaption></figure>
+ <figure class="fig a" data-s="2"><img src="assets/img/subimage.png" alt=""><figcaption>Après SubImage</figcaption></figure>
+</div>
+<div class="facts a" data-s="3"><span>Seuil 40 à 120</span><span>Érosion 9, dilatation 9</span><span>Fermeture 11</span><span>SubImage : 256 × 176 × 130</span></div></section>
+
+<section id="s5" class="sc p"><div class="kick">Étape 2 · histogramme</div>
+<h2>Deux pics, <em>trois</em> tissus</h2>
+<div class="row">
+ <figure class="fig a" data-s="0"><img src="assets/img/histo.png" alt="" class="hist"><figcaption>Histogramme après correction du masque</figcaption></figure>
+ <div class="side">
+  <p class="big a" data-s="1">Intensités de 0 à environ 130 sur le cerveau masqué.</p>
+  <p class="big a" data-s="2">Seuils retenus : <b class="cb">1 à 40</b>, <b class="cg">41 à 83</b>, <b class="cy">84 à 130</b></p>
+ </div>
+</div></section>
+
+<section id="s6" class="sc p"><div class="kick">Étape 3 · seuillage</div>
+<h2>Otsu multiple et <em>seuils</em> par tissu</h2>
+<div class="row quad">
+ <figure class="fig a" data-s="0"><img src="assets/img/otsu.png" alt=""><figcaption>Otsu multiple (3 seuils)</figcaption></figure>
+ <figure class="fig a" data-s="1"><img src="assets/img/it_lcr.png" alt=""><figcaption class="cb">IT_LCR · 1 à 40</figcaption></figure>
+ <figure class="fig a" data-s="2"><img src="assets/img/it_sg.png" alt=""><figcaption class="cg">IT_SG · 41 à 83</figcaption></figure>
+ <figure class="fig a" data-s="3"><img src="assets/img/it_sb.png" alt=""><figcaption class="cy">IT_SB · 84 à 130</figcaption></figure>
+</div></section>
+
+<section id="s7" class="sc p"><div class="kick">Carte d’étiquettes</div>
+<h2>La carte <em>colorée</em> sur l’IRM</h2>
+<div class="row">
+ <figure class="fig a" data-s="0"><img src="assets/img/carte.png" alt="" class="big-img"><figcaption>Carte colorée superposée à l’IRM, coupe 65</figcaption></figure>
+ <div class="side">
+  <div class="lut a" data-s="1"><i style="background:#4f7dff"></i><span>1 · LCR (bleu)</span></div>
+  <div class="lut a" data-s="1"><i style="background:#5fd16a"></i><span>2 · SG (vert)</span></div>
+  <div class="lut a" data-s="1"><i style="background:#ffd34e"></i><span>3 · SB (jaune)</span></div>
+  <p class="small a" data-s="2">0 reste transparent : seul le cerveau est coloré.</p>
+ </div>
+</div></section>
+
+<section id="s8" class="sc p"><div class="kick">Étape 3 · k-moyennes (k = 3)</div>
+<h2>Les k-moyennes <em>sans</em> seuil fixe</h2>
+<div class="row">
+ <figure class="fig a" data-s="0"><img src="assets/img/kmeans.png" alt="" class="big-img"><figcaption>Carte des k-moyennes, coupe 65</figcaption></figure>
+ <div class="side">
+  <p class="big a" data-s="1" style="margin-top:0">Départ sur les percentiles 10, 50 et 90.</p>
+  <div class="centers a" data-s="2"><div><span class="cb" id="c1">0</span><small>LCR</small></div><div><span class="cg" id="c2">0</span><small>SG</small></div><div><span class="cy" id="c3">0</span><small>SB</small></div></div>
+  <p class="small a" data-s="2">Centres des trois classes (intensités)</p>
+ </div>
+</div></section>
+
+<section id="sd" class="sc p"><div class="kick">Démonstration · coupe 65 de MRHead</div>
+<h2>Voir la <em>segmentation</em> se faire</h2>
+<div class="demo">
+ <div class="dcol a" data-s="0"><canvas id="dmap" width="214" height="140"></canvas><div class="scanbeam a" data-s="1" aria-hidden="true"></div><div class="dcap">IRM masquée, coupe 65</div></div>
+ <div class="dcol a" data-s="0"><canvas id="dhist" width="850" height="470"></canvas>
+  <div class="dstats a" data-s="1"><span class="cb">LCR <b id="dp1">0 %</b></span><span class="cg">SG <b id="dp2">0 %</b></span><span class="cy">SB <b id="dp3">0 %</b></span></div>
+  <div class="dmode a" data-s="0" id="dmode">Intensité de chaque voxel du cerveau</div></div>
+</div>
+<p class="small a" data-s="0" style="margin-top:26px">Calcul en direct sur la coupe 65 : les pourcentages sont ceux de la coupe, pas du volume.</p></section>
+
+<section id="s9" class="sc p"><div class="kick">Résultats · volumes</div>
+<h2>Volumes et <em>proportions</em></h2>
+<div class="vol">
+ <div class="vrow"><div class="vlab a" data-s="0">Seuils<small>1–40 · 41–83 · 84–130</small></div>
+  <div class="bar"><div class="seg sb1"><span class="sp" id="p1a"></span></div><div class="seg sg1"><span class="sp" id="p2a"></span></div><div class="seg sy1"><span class="sp" id="p3a"></span></div></div></div>
+ <div class="vals a" data-s="0"><span class="cb">LCR <b id="v1a">0</b> mL · 3,8 %</span><span class="cg">SG <b id="v2a">0</b> mL · 58,3 %</span><span class="cy">SB <b id="v3a">0</b> mL · 37,9 %</span></div>
+ <div class="vrow" style="margin-top:46px"><div class="vlab a" data-s="1">k-moyennes<small>k = 3</small></div>
+  <div class="bar"><div class="seg sb2"><span class="sp" id="p1b"></span></div><div class="seg sg2"><span class="sp" id="p2b"></span></div><div class="seg sy2"><span class="sp" id="p3b"></span></div></div></div>
+ <div class="vals a" data-s="1"><span class="cb">LCR <b id="v1b">0</b> mL · 11,8 %</span><span class="cg">SG <b id="v2b">0</b> mL · 44,0 %</span><span class="cy">SB <b id="v3b">0</b> mL · 44,2 %</span></div>
+  <div class="vrow" style="margin-top:34px"><div class="vlab a" data-s="2">Otsu multiple<small>26–61 · 62–81 · 82+</small></div>
+  <div class="bar"><div class="seg sb3"><span class="sp" id="p1c"></span></div><div class="seg sg3"><span class="sp" id="p2c"></span></div><div class="seg sy3"><span class="sp" id="p3c"></span></div></div></div>
+ <div class="vals a" data-s="2"><span class="cb">LCR <b id="v1c">0</b> mL · 15,1 %</span><span class="cg">SG <b id="v2c">0</b> mL · 42,4 %</span><span class="cy">SB <b id="v3c">0</b> mL · 42,5 %</span></div>
+ <p class="small a" data-s="3" style="margin-top:26px">Seuils : 2 042,71 mL avant la coupe SubImage, 1 437,49 mL après. Otsu classe 1 à 25 comme fond (1 423,19 mL).</p>
+</div></section>
+
+<section id="s9b" class="sc p"><div class="kick">Synthèse · les trois modèles</div>
+<h2>Trois modèles, <em>une comparaison</em></h2>
+<div class="mod">
+ <div class="mh a" data-s="0"><span></span><span>Principe</span><span class="cb">LCR mL</span><span class="cg">SG mL</span><span class="cy">SB mL</span><span>Dice manuel LCR</span></div>
+ <div class="mr a" data-s="0"><b class="nm">Seuils</b><span class="pr">2 frontières fixées sur l’histogramme</span><span class="nb cb" id="q11">0</span><span class="nb cg" id="q12">0</span><span class="nb cy" id="q13">0</span><span class="nb dd" id="q14">0</span><i class="ln"></i></div>
+ <div class="mr a" data-s="1"><b class="nm">k-moyennes</b><span class="pr">3 centres qui convergent (k = 3)</span><span class="nb cb" id="q21">0</span><span class="nb cg" id="q22">0</span><span class="nb cy" id="q23">0</span><span class="nb dd best" id="q24">0</span><i class="ln"></i></div>
+ <div class="mr a" data-s="2"><b class="nm">Otsu multiple</b><span class="pr">3 seuils calculés automatiquement</span><span class="nb cb" id="q31">0</span><span class="nb cg" id="q32">0</span><span class="nb cy" id="q33">0</span><span class="nb dd" id="q34">0</span><i class="ln"></i></div>
+ <p class="small a" data-s="3" style="margin-top:30px">Le LCR change d’un facteur 4 selon le modèle. Les k-moyennes sont les plus proches du tracé manuel.</p>
+</div></section>
+
+<section id="s10" class="sc p"><div class="kick">Résultats · accord entre méthodes</div>
+<h2>Coefficient de <em>Dice</em></h2>
+<div class="dice">
+ <div class="dh a" data-s="0"><span></span><span>k-moyennes / seuils</span><span>k-moyennes / Otsu</span></div>
+ <div class="dr a" data-s="0"><span class="cb">LCR</span><div class="db"><i id="d1a"></i><b id="n1a">0</b></div><div class="db"><i id="d1b"></i><b id="n1b">0</b></div></div>
+ <div class="dr a" data-s="1"><span class="cg">SG</span><div class="db"><i id="d2a"></i><b id="n2a">0</b></div><div class="db"><i id="d2b"></i><b id="n2b">0</b></div></div>
+ <div class="dr a" data-s="1"><span class="cy">SB</span><div class="db"><i id="d3a"></i><b id="n3a">0</b></div><div class="db"><i id="d3b"></i><b id="n3b">0</b></div></div>
+</div>
+<p class="big a" data-s="2" style="font-size:44px">La classe LCR est la moins stable : Dice de 0,486 entre k-moyennes et seuils.</p></section>
+
+<section id="s11" class="sc p"><div class="kick">Validation · segmentation manuelle</div>
+<h2>Comparaison <em>manuelle</em></h2>
+<div class="row">
+ <figure class="fig a" data-s="0"><img src="assets/img/manuel.png" alt="" class="big-img"><figcaption>Coupe 65, zone 40 × 40 : ventricule en bleu, corps calleux en jaune</figcaption></figure>
+ <div class="side">
+  <div class="mt a" data-s="1">
+   <span></span><span class="h">Seuils</span><span class="h">Otsu</span><span class="h">k-moy.</span>
+   <span class="cb l">LCR</span><span class="c" id="m11">0</span><span class="c" id="m12">0</span><span class="c best" id="m13">0</span>
+   <span class="cg l">SG</span><span class="c best" id="m21">0</span><span class="c" id="m22">0</span><span class="c" id="m23">0</span>
+   <span class="cy l">SB</span><span class="c best" id="m31">0</span><span class="c" id="m32">0</span><span class="c" id="m33">0</span>
+  </div>
+  <p class="small a" data-s="1">Dice entre le tracé manuel et chaque méthode</p>
+  <div class="pending a" data-s="2">1 coupe, 1 zone de 40 × 40, 1 personne : un accord avec un tracé partiel, pas une exactitude.</div>
+ </div>
+</div></section>
+
+<section id="s12" class="sc p"><div class="kick">Discussion</div>
+<h2>Les <em>limites</em> de la méthode</h2>
+<ul class="lim">
+ <li class="a" data-s="0"><b>01</b>La classe sombre de l’Otsu mélange LCR et cortex.</li>
+ <li class="a" data-s="1"><b>02</b>Le LCR dépend fortement du seuil : de 54 à 214 mL selon la méthode.</li>
+ <li class="a" data-s="2"><b>03</b>Masque imparfait et volume partiel entre SG et SB.</li>
+ <li class="a" data-s="3"><b>04</b>Validation manuelle sur une seule coupe et 40 × 40 voxels.</li>
+</ul></section>
+
+<section id="s13" class="sc"><div class="kick">À retenir</div>
+<h1><em>Questions</em> ?</h1>
+<p class="big">LCR : de 54 mL par seuils à 214 mL par Otsu. La SB est la classe la plus stable.</p>
+<p class="big a" data-s="0" style="font-size:40px;margin-top:20px">Sur la zone tracée à la main : k-moyennes les plus proches pour le LCR (Dice 0,71).</p>
+<p class="big a" style="font-size:36px">Haitam Tedbir · Malak</p></section>
+
+</div><div id="grain"></div><div id="vig"></div><div id="pg"></div></div>
+<div id="line"></div><div id="tester"></div><div id="blank"></div><div id="flash"></div><div id="numbox"></div>
+<div id="help" class="ov"></div><div id="ov" class="ov"></div><div id="loader">Chargement…</div>
+<script src="vendor/gsap.min.js"></script><script src="js/slice.js"></script><script src="js/particles.js"></script><script src="js/engine.js"></script><script src="js/deck.js"></script>
+</body></html>
+
